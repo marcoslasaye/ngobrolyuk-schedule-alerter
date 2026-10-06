@@ -1,0 +1,178 @@
+<!--
+  schedule-real-v2.html — REAL capture of the current (v2) upstream markup.
+
+  Captured: 2026-10-06
+  Source:   POST https://ngobrolyuk.com/wp-admin/admin-ajax.php
+            action=fh_get_realtime_schedule&date=2026-10-06  (HTTP 200, 333,097 bytes)
+  Full response: 169 `tr.fh-sched__row` elements. `.fh-table-row.fh-item` (the legacy
+  v1 div markup) matches 0 elements in this capture. The page is live, so the total
+  row count drifts slightly between captures.
+
+  Rows below are copied VERBATIM from that response (no hand editing, no whitespace
+  normalisation), but the list is a curated subset (10 of 169) chosen so the fixtures
+  cover every markup variant that matters to the parser:
+
+    - row   0  data-status="postponed"  "Ditunda"  08:00–09:00  Rizka Widya Kusuma  [fh-tutor-pill-name]  lang="Bahasa Inggris Profesional"  — postponed + pill tutor
+    - row   1  data-status="done"  "Selesai"  08:00–09:00  Ella Pratiwi  [fh-tutor-pill-name]  lang="Persiapan Bahasa Inggris"  — done (Selesai)
+    - row   3  data-status="ongoing"  "Berlangsung"  08:00–11:00  Jessica                            Privat  [fh-tutor-pill-name]  lang="Jerman"  — ongoing (Berlangsung) + pill tutor
+    - row   4  data-status="ongoing"  "Berlangsung"  08:20–10:20  Emma Wong  [fh-tutor-name]  lang="Bahasa Indonesia"  — ongoing + PLAIN tutor variant
+    - row   5  data-status="postponed"  "Ditunda"  08:30–09:30  Ni Luh Ade melawati  [fh-tutor-name]  lang="Spanyol"  — postponed + PLAIN tutor variant (Marcos Lopez)
+    - row  42  data-status="next"  "Akan datang"  15:00–16:00  Geby Lyn  [fh-tutor-pill-name]  lang="Spanyol"  — next + pill tutor (Marcos Lopez)
+    - row  68  data-status="next"  "Akan datang"  18:00–19:00  Cicilia Alam  [fh-tutor-pill-name]  lang="Spanyol"  — next + pill tutor (Marcos Lopez)
+    - row 109  data-status="next"  "Akan datang"  19:25–20:55  A1.1 SPANISH OKTOBER GROUP B  [fh-tutor-name]  lang="Spanyol"  — next + PLAIN tutor variant (group class)
+    - row 118  data-status="next"  "Akan datang"  19:30–21:00  A2.1 SPANISH OKTOBER  [fh-tutor-pill-name]  lang=""  — next with EMPTY language cell (upstream data gap)
+    - row 134  data-status="next"  "Akan datang"  19:30–21:00  A1.1 SPANISH SEPTEMBER GROUP B  [fh-tutor-pill-name]  lang="Spanyol"  — next + pill tutor (Marcos Lopez, group class)
+
+  Counterpart fixture for the legacy div markup: schedule-real-v1.html.
+-->
+<div class="fh-sched__tools">
+                <label class="fh-sched__pick fh-chip">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M3 9.5h18M8 3v3M16 3v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                    <span>Pilih tanggal</span>
+                    <input type="date" class="fh-sched__picker" value="2026-10-06" aria-label="Pilih tanggal">
+                </label>
+                            </div>
+<div class="fh-sched__tablewrap">
+    <table class="fh-sched__table">
+        <thead>
+                    <tr>
+                        <th scope="col">Waktu</th>
+                        <th scope="col">Kelas</th>
+                        <th scope="col">Tutor</th>                        <th scope="col">Bahasa</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+        <tbody>
+<tr class="fh-sched__row is-postponed" data-status="postponed">
+                        <td class="fh-sched__time" data-label="Waktu">
+                            <strong>08:00–09:00</strong>
+                            <span>1 jam</span>                        </td>
+                        <td class="fh-sched__who" data-label="Kelas">
+                            Rizka Widya Kusuma                                                    </td>
+                                                <td class="fh-sched__tutor" data-label="Tutor"><a href="https://ngobrolyuk.com/tutor/abbas-azimi/" class="fh-tutor-pill" title="Abbas Azimi"><img width="150" height="150" src="http://ngobrolyuk.com/wp-content/uploads/2026/06/file_00000000bc4071fb86607dc74dc4b1bf-150x150.png" class="fh-tutor-pill-avatar skip-lazy" alt="Abbas Azimi" loading="lazy" decoding="async" srcset="https://ngobrolyuk.com/wp-content/uploads/2026/06/file_00000000bc4071fb86607dc74dc4b1bf-150x150.png 150w, https://ngobrolyuk.com/wp-content/uploads/2026/06/file_00000000bc4071fb86607dc74dc4b1bf-300x300.png 300w, https://ngobrolyuk.com/wp-content/uploads/2026/06/file_00000000bc4071fb86607dc74dc4b1bf-1024x1024.png 1024w, https://ngobrolyuk.com/wp-content/uploads/2026/06/file_00000000bc4071fb86607dc74dc4b1bf-768x768.png 768w, https://ngobrolyuk.com/wp-content/uploads/2026/06/file_00000000bc4071fb86607dc74dc4b1bf-600x600.png 600w, https://ngobrolyuk.com/wp-content/uploads/2026/06/file_00000000bc4071fb86607dc74dc4b1bf-100x100.png 100w, https://ngobrolyuk.com/wp-content/uploads/2026/06/file_00000000bc4071fb86607dc74dc4b1bf.png 1254w" sizes="auto, (max-width: 150px) 100vw, 150px"><span class="fh-tutor-pill-name">Abbas Azimi</span><span class="fh-tutor-pill-langs"><span class="fh-lang-dot fh-lang-english" title="Inggris"></span></span></a></td>
+                                                <td class="fh-sched__lang" data-label="Bahasa">
+                            <span class="fh-lang fh-lang-english">Bahasa Inggris Profesional</span>                        </td>
+                        <td class="fh-sched__status" data-label="Status">
+                            <span class="fh-state fh-state--postponed">Ditunda</span>
+                        </td>
+                    </tr>
+<tr class="fh-sched__row is-done" data-status="done">
+                        <td class="fh-sched__time" data-label="Waktu">
+                            <strong>08:00–09:00</strong>
+                            <span>1 jam</span>                        </td>
+                        <td class="fh-sched__who" data-label="Kelas">
+                            Ella Pratiwi                                                    </td>
+                                                <td class="fh-sched__tutor" data-label="Tutor"><a href="https://ngobrolyuk.com/tutor/audrey-maharani/" class="fh-tutor-pill" title="Audrey Maharani"><img width="150" height="150" src="http://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-6.42.12-AM-150x150.jpeg" class="fh-tutor-pill-avatar skip-lazy" alt="Audrey Maharani" loading="lazy" decoding="async" srcset="https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-6.42.12-AM-150x150.jpeg 150w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-6.42.12-AM-300x300.jpeg 300w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-6.42.12-AM-100x100.jpeg 100w" sizes="auto, (max-width: 150px) 100vw, 150px"><span class="fh-tutor-pill-name">Audrey Maharani</span><span class="fh-tutor-pill-langs"><span class="fh-lang-dot fh-lang-english" title="Inggris"></span></span></a></td>
+                                                <td class="fh-sched__lang" data-label="Bahasa">
+                            <span class="fh-lang fh-lang-english">Persiapan Bahasa Inggris</span>                        </td>
+                        <td class="fh-sched__status" data-label="Status">
+                            <span class="fh-state fh-state--done">Selesai</span>
+                        </td>
+                    </tr>
+<tr class="fh-sched__row is-ongoing" data-status="ongoing">
+                        <td class="fh-sched__time" data-label="Waktu">
+                            <strong>08:00–11:00</strong>
+                            <span>3 jam</span>                        </td>
+                        <td class="fh-sched__who" data-label="Kelas">
+                            Jessica                            <span class="fh-sched__type">Privat</span>                        </td>
+                                                <td class="fh-sched__tutor" data-label="Tutor"><a href="https://ngobrolyuk.com/tutor/dwi-hardyanty/" class="fh-tutor-pill" title="Dwi Hardyanty"><img width="150" height="150" src="http://ngobrolyuk.com/wp-content/uploads/2026/06/frau-dwi-150x150.jpeg" class="fh-tutor-pill-avatar skip-lazy" alt="Dwi Hardyanty" loading="lazy" decoding="async" srcset="https://ngobrolyuk.com/wp-content/uploads/2026/06/frau-dwi-150x150.jpeg 150w, https://ngobrolyuk.com/wp-content/uploads/2026/06/frau-dwi-300x300.jpeg 300w, https://ngobrolyuk.com/wp-content/uploads/2026/06/frau-dwi-100x100.jpeg 100w" sizes="auto, (max-width: 150px) 100vw, 150px"><span class="fh-tutor-pill-name">Dwi Hardyanty</span><span class="fh-tutor-pill-langs"><span class="fh-lang-dot fh-lang-german" title="Jerman"></span></span></a></td>
+                                                <td class="fh-sched__lang" data-label="Bahasa">
+                            <span class="fh-lang fh-lang-german">Jerman</span>                        </td>
+                        <td class="fh-sched__status" data-label="Status">
+                            <span class="fh-state fh-state--ongoing">Berlangsung</span>
+                        </td>
+                    </tr>
+<tr class="fh-sched__row is-ongoing" data-status="ongoing">
+                        <td class="fh-sched__time" data-label="Waktu">
+                            <strong>08:20–10:20</strong>
+                            <span>2 jam</span>                        </td>
+                        <td class="fh-sched__who" data-label="Kelas">
+                            Emma Wong                                                    </td>
+                                                <td class="fh-sched__tutor" data-label="Tutor"><span class="fh-tutor-name">Fira Rafianti</span></td>
+                                                <td class="fh-sched__lang" data-label="Bahasa">
+                            <span class="fh-lang fh-lang-indonesia">Bahasa Indonesia</span>                        </td>
+                        <td class="fh-sched__status" data-label="Status">
+                            <span class="fh-state fh-state--ongoing">Berlangsung</span>
+                        </td>
+                    </tr>
+<tr class="fh-sched__row is-postponed" data-status="postponed">
+                        <td class="fh-sched__time" data-label="Waktu">
+                            <strong>08:30–09:30</strong>
+                            <span>1 jam</span>                        </td>
+                        <td class="fh-sched__who" data-label="Kelas">
+                            Ni Luh Ade melawati                                                    </td>
+                                                <td class="fh-sched__tutor" data-label="Tutor"><span class="fh-tutor-name">Marcos Lopez</span></td>
+                                                <td class="fh-sched__lang" data-label="Bahasa">
+                            <span class="fh-lang fh-lang-spanish">Spanyol</span>                        </td>
+                        <td class="fh-sched__status" data-label="Status">
+                            <span class="fh-state fh-state--postponed">Ditunda</span>
+                        </td>
+                    </tr>
+<tr class="fh-sched__row is-next" data-status="next">
+                        <td class="fh-sched__time" data-label="Waktu">
+                            <strong>15:00–16:00</strong>
+                            <span>1 jam</span>                        </td>
+                        <td class="fh-sched__who" data-label="Kelas">
+                            Geby Lyn                                                    </td>
+                                                <td class="fh-sched__tutor" data-label="Tutor"><a href="https://ngobrolyuk.com/tutor/marcos-lopez/" class="fh-tutor-pill" title="Marcos Lopez"><img width="150" height="150" src="http://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-150x150.jpeg" class="fh-tutor-pill-avatar skip-lazy" alt="Marcos Lopez" loading="lazy" decoding="async" srcset="https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-150x150.jpeg 150w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-300x300.jpeg 300w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-1024x1024.jpeg 1024w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-768x768.jpeg 768w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-600x600.jpeg 600w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-100x100.jpeg 100w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM.jpeg 1254w" sizes="auto, (max-width: 150px) 100vw, 150px"><span class="fh-tutor-pill-name">Marcos Lopez</span><span class="fh-tutor-pill-langs"><span class="fh-lang-dot fh-lang-spanish" title="Spanyol"></span></span></a></td>
+                                                <td class="fh-sched__lang" data-label="Bahasa">
+                            <span class="fh-lang fh-lang-spanish">Spanyol</span>                        </td>
+                        <td class="fh-sched__status" data-label="Status">
+                            <span class="fh-state fh-state--next">Akan datang</span>
+                        </td>
+                    </tr>
+<tr class="fh-sched__row is-next" data-status="next">
+                        <td class="fh-sched__time" data-label="Waktu">
+                            <strong>18:00–19:00</strong>
+                            <span>1 jam</span>                        </td>
+                        <td class="fh-sched__who" data-label="Kelas">
+                            Cicilia Alam                                                    </td>
+                                                <td class="fh-sched__tutor" data-label="Tutor"><a href="https://ngobrolyuk.com/tutor/marcos-lopez/" class="fh-tutor-pill" title="Marcos Lopez"><img width="150" height="150" src="http://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-150x150.jpeg" class="fh-tutor-pill-avatar skip-lazy" alt="Marcos Lopez" loading="lazy" decoding="async" srcset="https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-150x150.jpeg 150w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-300x300.jpeg 300w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-1024x1024.jpeg 1024w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-768x768.jpeg 768w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-600x600.jpeg 600w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-100x100.jpeg 100w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM.jpeg 1254w" sizes="auto, (max-width: 150px) 100vw, 150px"><span class="fh-tutor-pill-name">Marcos Lopez</span><span class="fh-tutor-pill-langs"><span class="fh-lang-dot fh-lang-spanish" title="Spanyol"></span></span></a></td>
+                                                <td class="fh-sched__lang" data-label="Bahasa">
+                            <span class="fh-lang fh-lang-spanish">Spanyol</span>                        </td>
+                        <td class="fh-sched__status" data-label="Status">
+                            <span class="fh-state fh-state--next">Akan datang</span>
+                        </td>
+                    </tr>
+<tr class="fh-sched__row is-next" data-status="next">
+                        <td class="fh-sched__time" data-label="Waktu">
+                            <strong>19:25–20:55</strong>
+                            <span>1 jam 30 mnt</span>                        </td>
+                        <td class="fh-sched__who" data-label="Kelas">
+                            A1.1 SPANISH OKTOBER GROUP B                                                    </td>
+                                                <td class="fh-sched__tutor" data-label="Tutor"><span class="fh-tutor-name"></span></td>
+                                                <td class="fh-sched__lang" data-label="Bahasa">
+                            <span class="fh-lang fh-lang-spanish">Spanyol</span>                        </td>
+                        <td class="fh-sched__status" data-label="Status">
+                            <span class="fh-state fh-state--next">Akan datang</span>
+                        </td>
+                    </tr>
+<tr class="fh-sched__row is-next" data-status="next">
+                        <td class="fh-sched__time" data-label="Waktu">
+                            <strong>19:30–21:00</strong>
+                            <span>1 jam 30 mnt</span>                        </td>
+                        <td class="fh-sched__who" data-label="Kelas">
+                            A2.1 SPANISH OKTOBER                                                    </td>
+                                                <td class="fh-sched__tutor" data-label="Tutor"><a href="https://ngobrolyuk.com/tutor/heidy-wulandari/" class="fh-tutor-pill" title="Heidy Wulandari"><img width="150" height="150" src="http://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-6.33.32-AM-150x150.jpeg" class="fh-tutor-pill-avatar skip-lazy" alt="Heidy Wulandari" loading="lazy" decoding="async" srcset="https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-6.33.32-AM-150x150.jpeg 150w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-6.33.32-AM-300x300.jpeg 300w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-6.33.32-AM-1024x1024.jpeg 1024w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-6.33.32-AM-768x768.jpeg 768w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-6.33.32-AM-600x600.jpeg 600w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-6.33.32-AM-100x100.jpeg 100w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-6.33.32-AM.jpeg 1254w" sizes="auto, (max-width: 150px) 100vw, 150px"><span class="fh-tutor-pill-name">Heidy Wulandari</span><span class="fh-tutor-pill-langs"><span class="fh-lang-dot fh-lang-spanish" title="Spanyol"></span></span></a></td>
+                                                <td class="fh-sched__lang" data-label="Bahasa">
+                                                    </td>
+                        <td class="fh-sched__status" data-label="Status">
+                            <span class="fh-state fh-state--next">Akan datang</span>
+                        </td>
+                    </tr>
+<tr class="fh-sched__row is-next" data-status="next">
+                        <td class="fh-sched__time" data-label="Waktu">
+                            <strong>19:30–21:00</strong>
+                            <span>1 jam 30 mnt</span>                        </td>
+                        <td class="fh-sched__who" data-label="Kelas">
+                            A1.1 SPANISH SEPTEMBER GROUP B                                                    </td>
+                                                <td class="fh-sched__tutor" data-label="Tutor"><a href="https://ngobrolyuk.com/tutor/marcos-lopez/" class="fh-tutor-pill" title="Marcos Lopez"><img width="150" height="150" src="http://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-150x150.jpeg" class="fh-tutor-pill-avatar skip-lazy" alt="Marcos Lopez" loading="lazy" decoding="async" srcset="https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-150x150.jpeg 150w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-300x300.jpeg 300w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-1024x1024.jpeg 1024w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-768x768.jpeg 768w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-600x600.jpeg 600w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM-100x100.jpeg 100w, https://ngobrolyuk.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-15-at-5.33.54-AM.jpeg 1254w" sizes="auto, (max-width: 150px) 100vw, 150px"><span class="fh-tutor-pill-name">Marcos Lopez</span><span class="fh-tutor-pill-langs"><span class="fh-lang-dot fh-lang-spanish" title="Spanyol"></span></span></a></td>
+                                                <td class="fh-sched__lang" data-label="Bahasa">
+                            <span class="fh-lang fh-lang-spanish">Spanyol</span>                        </td>
+                        <td class="fh-sched__status" data-label="Status">
+                            <span class="fh-state fh-state--next">Akan datang</span>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</div>

@@ -186,6 +186,11 @@ function entry(hash: string, time: string): ScheduleEntry {
   };
 }
 
+/** Same helper, with the raw upstream status label applied. */
+function entryWithStatus(status: string, time: string): ScheduleEntry {
+  return { ...entry(`h-${status}`, time), status };
+}
+
 describe("formatScheduleDay", () => {
   it("derives a deterministic long date label and renders the entry body", () => {
     const text = formatScheduleDay([entry("h1", "10:00")], "2026-09-12");
@@ -200,6 +205,26 @@ describe("formatScheduleDay", () => {
     const text = formatScheduleDay([], "2026-09-12");
     expect(text).toContain("12 September 2026");
     expect(text).toContain("No classes scheduled");
+  });
+
+  it("gives every upstream status label its own emoji (no generic pin)", () => {
+    const text = formatScheduleDay(
+      [
+        entryWithStatus("Selesai", "08:00"),
+        entryWithStatus("Ditunda", "09:00"),
+        entryWithStatus("Akan datang", "10:00"),
+        entryWithStatus("Berlangsung", "11:00"),
+        // Legacy label for the same state as "Akan datang" (data-status="next").
+        entryWithStatus("Selanjutnya", "12:00"),
+      ],
+      "2026-09-12",
+    );
+    expect(text).not.toContain("📍");
+    // Two rows share ▶️: the current "Akan datang" and the legacy "Selanjutnya".
+    expect(text.match(/▶️/g)).toHaveLength(2);
+    expect(text.match(/🔴/g)).toHaveLength(1);
+    expect(text.match(/✅/g)).toHaveLength(1);
+    expect(text.match(/⏳/g)).toHaveLength(1);
   });
 });
 

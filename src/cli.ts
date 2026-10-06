@@ -493,7 +493,7 @@ function generateScheduleHtml(entries: ScheduleEntry[]): string {
         <div class="class-student">${escapeHtml(e.student)}</div>
         <div class="class-meta">
           <span class="class-language">${escapeHtml(e.language)}</span>
-          <span class="class-status status-${e.status.toLowerCase()}">${escapeHtml(e.status)}</span>
+          <span class="class-status status-${statusSlug(e.status)}">${escapeHtml(e.status)}</span>
         </div>
       </div>
     </article>
@@ -638,6 +638,8 @@ function generateScheduleHtml(entries: ScheduleEntry[]): string {
     .status-selesai { background: rgba(34, 197, 94, 0.15); color: var(--success); }
     .status-ditunda { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
     .status-selanjutnya { background: rgba(34, 211, 238, 0.15); color: var(--accent); }
+    .status-akan-datang { background: rgba(34, 211, 238, 0.15); color: var(--accent); }
+    .status-berlangsung { background: rgba(239, 68, 68, 0.15); color: var(--error); }
     .status-confirmed { background: rgba(34, 197, 94, 0.15); color: var(--success); }
     .status-pending { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
     .status-cancelled { background: rgba(239, 68, 68, 0.15); color: var(--error); }
@@ -724,10 +726,17 @@ export function labelForDate(
 
 /** Render a single schedule entry as one numbered Telegram HTML block. */
 function renderEntry(entry: ScheduleEntry, index: number): string {
+  // Status keys are the raw upstream labels (Indonesian) plus the legacy English
+  // tokens. The current markup ships "Akan datang" where it used to ship
+  // "Selanjutnya" (same data-status="next" state), and "Berlangsung" for
+  // data-status="ongoing"; both share an emoji with their counterpart so no row
+  // falls through to the generic 📍 marker.
   const statusEmoji = {
     selesai: "✅",
     ditunda: "⏳",
     selanjutnya: "▶️",
+    "akan datang": "▶️",
+    berlangsung: "🔴",
     confirmed: "✅",
     pending: "⏳",
     cancelled: "❌",
@@ -738,6 +747,15 @@ function renderEntry(entry: ScheduleEntry, index: number): string {
     `    👤 ${entry.student}\n` +
     `    🌐 ${entry.language} · ${entry.status}`
   );
+}
+
+/**
+ * CSS class slug for a status chip: lowercase, spaces turned into dashes.
+ * Needed because the upstream labels can contain spaces ("Akan datang"), which
+ * would otherwise emit a malformed `status-akan datang` class attribute.
+ */
+function statusSlug(status: string): string {
+  return status.toLowerCase().replace(/\s+/g, "-");
 }
 
 /**
