@@ -36,3 +36,4 @@ Thumbs.db
 
 # Generated test output
 test-horario.html
+!.engram/config.json

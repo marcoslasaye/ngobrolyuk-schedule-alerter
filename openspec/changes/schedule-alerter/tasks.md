@@ -1,4 +1,4 @@
-# Tasks: Schedule Alerter
+# Tasks: Schedule Alerter — ARCHIVED / COMPLETE
 
 ## Review Workload Forecast
 
@@ -10,9 +10,11 @@
 | Suggested split | 5 PRs (foundation → fetcher → differ → notifier → orchestrator+CLI+polish) |
 | Delivery strategy | ask-on-risk |
 
-Decision needed before apply: Yes
+**Status**: archived — all 29 tasks (T001–T029) implemented, tested, and verified. Change complete.
+
+Decision needed before apply: No (complete)
 Chained PRs recommended: Yes
-Chain strategy: pending
+Chain strategy: stacked-to-main
 400-line budget risk: High
 
 ### Suggested Work Units
@@ -54,16 +56,16 @@ Chain strategy: pending
 
 ## Phase 5: Differ Domain
 
-- [ ] **T016** Implement `src/differ/engine.ts`: SHA-256(student+language+date) identity, add/remove/modify diff, ignore reorder | differ | [T005] | Spec: differ FR-hash, FR-diff | ~30min
-- [ ] **T017** Unit tests: `differ/engine.test.ts` — hash stability, add/remove/modify, reorder-safe, first-run, dedup | differ | [T016] | Spec: differ all scenarios | ~25min
+- [x] **T016** Implement `src/differ/engine.ts`: SHA-256(student+language+date) identity, add/remove/modify diff, ignore reorder | differ | [T005] | Spec: differ FR-hash, FR-diff | ~30min
+- [x] **T017** Unit tests: `differ/engine.test.ts` — hash stability, add/remove/modify, reorder-safe, first-run, dedup | differ | [T016] | Spec: differ all scenarios | ~25min
 
 ## Phase 6: Notifier Domain
 
-- [ ] **T018** Implement `src/notifier/formatter.ts`: AlertPayload → WhatsApp text string per template spec | notifier | [T006] | Spec: notifier FR-format | ~15min
-- [ ] **T019** Implement `src/notifier/whatsapp.ts`: CallMeBot GET, 2x retry w/ 5s delay, 429/5xx = transient | notifier | [T006, T018] | Spec: notifier FR-send, FR-retry | ~25min
-- [ ] **T020** Implement `src/notifier/fallback.ts`: nodemailer (email) + telegraf (Telegram) clients | notifier | [T006] | Spec: notifier FR-fallback | ~25min
-- [ ] **T021** Implement `src/notifier/queue.ts`: quiet hours gate (Asia/Makassar), dedup per hash, batch-at-wake | notifier | [T006, T019, T020] | Spec: scheduler FR-quiet, notifier FR-dedup | ~30min
-- [ ] **T022** Unit tests: `notifier/whatsapp.test.ts`, `notifier/fallback.test.ts`, `notifier/queue.test.ts` with mocked APIs | notifier | [T018, T019, T020, T021] | Spec: notifier all scenarios | ~30min
+- [x] **T018** Implement `src/notifier/formatter.ts`: AlertPayload → WhatsApp text string per template spec | notifier | [T006] | Spec: notifier FR-format | ~15min
+- [x] **T019** Implement `src/notifier/whatsapp.ts`: CallMeBot GET, 2x retry w/ 5s delay, 429/5xx = transient | notifier | [T006, T018] | Spec: notifier FR-send, FR-retry | ~25min
+- [x] **T020** Implement `src/notifier/fallback.ts`: nodemailer (email) + telegraf (Telegram) clients | notifier | [T006] | Spec: notifier FR-fallback | ~25min
+- [x] **T021** Implement `src/notifier/queue.ts`: quiet hours gate (Asia/Makassar), dedup per hash, batch-at-wake | notifier | [T006, T019, T020] | Spec: scheduler FR-quiet, notifier FR-dedup | ~30min
+- [x] **T022** Unit tests: `notifier/whatsapp.test.ts`, `notifier/fallback.test.ts`, `notifier/queue.test.ts` with mocked APIs | notifier | [T018, T019, T020, T021] | Spec: notifier all scenarios | ~30min
 
 ## Phase 7: Orchestrator & Scheduler
 
@@ -76,7 +78,7 @@ Chain strategy: pending
 
 ## Phase 9: Integration & Polish
 
-- [ ] **T026** E2E test: recorded HTML fixtures → run-once → assert DeliveryResult shape | polish | [T024] | Spec: all FR | ~25min
-- [ ] **T027** `.github/workflows/schedule.yml`: cron `*/30 * * * *`, build + run-once, secrets for env vars | polish | [T024] | NFR: deploy | ~15min
-- [ ] **T028** README.md: setup, config, run modes, troubleshooting | polish | [T027] | NFR: docs | ~20min
-- [ ] **T029** Dockerfile (optional): multi-stage `node:24-alpine` | polish | [T024] | NFR: deploy | ~10min
+- [x] **T026** E2E test: recorded HTML fixtures → run-once → assert DeliveryResult shape | polish | [T024] | Spec: all FR | ~25min
+- [x] **T027** `.github/workflows/schedule-alerter.yml`: cron `*/30 * * * *`, build + run-once, secrets for env vars | polish | [T024] | NFR: deploy | ~15min
+- [x] **T028** README.md: setup, config, run modes, troubleshooting | polish | [T027] | NFR: docs | ~20min
+- [x] **T029** Dockerfile (optional): multi-stage `node:20-alpine` | polish | [T024] | NFR: deploy | ~10min
